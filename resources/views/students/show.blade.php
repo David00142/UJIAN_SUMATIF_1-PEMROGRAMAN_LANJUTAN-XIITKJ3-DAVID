@@ -1,34 +1,57 @@
-@extends('layouts.app')
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ $student['nama'] }}</title>
+    <style>
+        .card {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
 
-@section('title', 'Detail Siswa')
+        .profile {
+            width: 100px;
+            height: 100px;
+            border-radius: 90%;
+            margin-bottom: 10px;
+        }
 
-@section('content')
-<div class="container mx-auto p-6">
-    <!-- Card untuk menampilkan detail siswa -->
-    <div class="max-w-md mx-auto bg-white rounded-lg shadow-lg overflow-hidden">
-        <!-- Gambar Siswa -->
-        <img class="w-full h-48 object-cover" src="{{ $student['foto'] }}" alt="{{ $student['nama'] }}">
-
-        <!-- Konten Card -->
-        <div class="px-6 py-4">
-            <!-- Nama Siswa -->
-            <div class="font-bold text-2xl mb-4">{{ $student['nama'] }}</div>
-
-            <!-- Informasi Siswa -->
-            <div class="text-gray-700 text-base">
-                <p><strong>Username:</strong> {{ $student['username'] }}</p>
-                <p><strong>Kelas:</strong> {{ $student['kelas'] }}</p>
-                <p><strong>Hobi:</strong> {{ $student['hobi'] }}</p>
-                <p><strong>Deskripsi:</strong> {{ $student['deskripsi'] }}</p>
-            </div>
-        </div>
-
-        <!-- Tombol untuk kembali ke daftar siswa -->
-        <div class="px-6 py-4">
-            <a href="{{ route('students.index') }}" class="inline-block bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600">
-                Kembali ke Daftar Siswa
-            </a>
-        </div>
+        .btn {
+            margin: 5px;
+            padding: 10px 15px;
+            background-color: #ccc;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 8px 15px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="window.history.back()">Back</button>
+    
+    <div class="card">
+        <img src="{{ asset($student['foto']) }}" alt="Foto Siswa" class="profile">
+        <p>{{ '@' . $student['username'] }}(bebas)</p>
+        <h2>{{ $student['nama'] }}</h2>
+        <p>{{ $student['kelas'] }} | {{ $student['hobi'] }}</p>
+        <p>{{ $student['deskripsi'] }}</p>
+        <button class="btn">Edit Profile</button>
+        <button class="btn">Delete Account</button>
     </div>
-</div>
-@endsection
+</body>
+</html>

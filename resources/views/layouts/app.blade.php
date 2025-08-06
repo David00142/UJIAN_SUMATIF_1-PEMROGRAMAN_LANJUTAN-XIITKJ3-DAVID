@@ -2,23 +2,30 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title')</title>
-    
-    <!-- Pilih salah satu cara berikut: -->
-    
-    <!-- Cara 1: Menggunakan Vite (rekomendasi Laravel 9+) -->
-    @vite(['resources/css/app.css'])
-    
-    <!-- Atau Cara 2: Menggunakan asset() -->
-    <!-- <link href="{{ asset('build/assets/app.css') }}" rel="stylesheet"> -->
+    <title>Daftar Siswa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+           
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, auto);
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+    </style>
 </head>
-<body class="bg-gray-100">
-    <div class="container mx-auto p-4">
+<body>
+    <h1>DAFTAR SISWA</h1>
+    <div class="container">
         @yield('content')
     </div>
-    
-    <!-- Scripts -->
-    @vite(['resources/js/app.js'])
 </body>
 </html>
